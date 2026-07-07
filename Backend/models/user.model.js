@@ -2,7 +2,7 @@ import mongoose, { mongo } from "mongoose";
 
 const userSchema = new mongoose.Schema({
     name: String,
-    userName: {
+    username: {
         type: String,
         required:  [true, "Username is required"],
         unique: true,
@@ -16,12 +16,20 @@ const userSchema = new mongoose.Schema({
     },
     password:{
         type: String,
-        required: [true, "Password is required"],
+        required: function(){
+            return !this.googleId;
+        },
         minlength: [6, "Password must be at least 6 characters"]
     },
     image:{
         type: String,
         default: ""
+    },
+    googleId: {
+        type: String,
+        default: null,
+        unique: true,
+        sparse: true, //allow multiple users to have null without throwing error
     },
     isOnline: {
         type: Boolean,
