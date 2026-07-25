@@ -16,9 +16,10 @@ const userSchema = new mongoose.Schema({
     },
     password:{
         type: String,
-        required: function(){
-            return !this.googleId;
-        },
+        required: function() {
+        // Safely check if googleId is missing or empty
+        return !this?.googleId; 
+    },
         minlength: [6, "Password must be at least 6 characters"]
     },
     image:{
@@ -28,8 +29,8 @@ const userSchema = new mongoose.Schema({
     googleId: {
         type: String,
         default: null,
-        unique: true,
-        sparse: true, //allow multiple users to have null without throwing error
+        // unique: true,
+        // sparse: true, //allow multiple users to have null without throwing error
     },
     isOnline: {
         type: Boolean,
@@ -50,11 +51,22 @@ const userSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
         }
-    ]
+    ],
+    isProfileSet : {
+        type: Boolean,
+        default: false
+    }
 
 },
 {timestamps: true})
 
+userSchema.index(
+  { googleId: 1 }, 
+  { 
+    unique: true, 
+    partialFilterExpression: { googleId: { $type: "string" } } 
+  }
+);
 
 const User = mongoose.model("User", userSchema);
 

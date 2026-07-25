@@ -11,7 +11,11 @@ import connectDB from "./config/db.js";
 import authRouter from "./routes/auth.routes.js";
 import cookieParser from 'cookie-parser'
 import passport from "passport";
+import cors from "cors";
 import "./config/passport.js";
+import {googleAuthCallback} from "./controllers/auth.controllers.js"
+import userRouter from "./routes/user.routes.js";
+
 
 const port = process.env.PORT || 5000; //This is how we access env variables
 
@@ -22,8 +26,14 @@ app.use(express.urlencoded({extended: true}))
 app.use(cookieParser());
 
 app.use(passport.initialize());
+app.use(cors({ //connecting to frontend
+    origin: "http://localhost:5173",
+    credentials: true
+}))
 app.use("/api/auth", authRouter) //authRouter se jo bhi route bnayege 
 //uske aage /api/auth aa jayega 
+app.use("/api/user", userRouter);
+
 
 
 

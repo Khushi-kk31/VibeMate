@@ -14,7 +14,7 @@ export const signUp  = async (req, res) => {
 
         if(UserExists) return res.status(400).json({message: "Username Already Exists!"})
         if(EmailExists) return res.status(400).json({message: "Email Already Registered!"})
-        if(password.length < 6) return res.status(400).json({message: "password must be atleast 6 characters"})
+        if(password.length < 6) return res.status(400).json({message: "Password must be atleast 6 characters!"})
         
         //Hashing
         const salt = await bcrypt.genSalt(10);
@@ -31,7 +31,7 @@ export const signUp  = async (req, res) => {
         res.cookie("token", token,{
             httpOnly: true,
             maxAge: 7*24*60*60*1000,
-            sameSite: "None",
+            sameSite: "Strict",
             secure: false,
         })
            
@@ -74,7 +74,7 @@ export const logIn  = async (req, res) => {
         res.cookie("token", token,{
             httpOnly: true,
             maxAge: 7*24*60*60*1000,
-            sameSite: "None",
+            sameSite: "Strict",
             secure: false,
         })
 
@@ -102,11 +102,13 @@ export const googleAuthCallback = async(req, res) => {
         res.cookie("token", token,{
             httpOnly: true,
             maxAge: 7*24*60*60*1000,
-            sameSite: "None",
+            sameSite: "Strict",
             secure: false,
         })
 
         // return res.redirect("/home");
+        // return res.redirect("/dashboard");
+        // console.log(req);
         return res.status(200).json(req.user);
     } catch (error) {
         console.error("Google Controller Error:", error);

@@ -1,0 +1,18 @@
+import express from "express"
+import User from "../models/user.model.js";
+
+export const getCurrentUser = async (req, res) => {
+    try {
+        let userId = req.userId
+        let currentUser = await User.findById(userId).select("-password");
+        if(!currentUser){
+            return res.status(400).json({message: "user not found"});
+        }
+
+        return res.status(200).json(currentUser);
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message: `Current user Error: ${error}`})
+    }
+}
+

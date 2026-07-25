@@ -24,6 +24,7 @@ passport.use(
                     username: profile.displayName.replace(/\s+/g, "").toLowerCase() + Math.floor(1000 + Math.random()* 9000),
                     email: profile.emails[0].value,
                     image: profile.photos[0].value,
+                    googleId: profile.id,
                     //google handles password itself 
                 });
 

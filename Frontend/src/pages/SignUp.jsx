@@ -1,4 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios'
+import { serverUrl } from '../main';
+import { useDispatch } from 'react-redux';
+import { setUserData } from '../redux/userSlice';
 
 const images = [
   "/signup/hero1.png",
@@ -9,14 +14,52 @@ const images = [
 
 function SignUp() {
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [showPassword, setShowPassword] = useState(false);
+  let navigate = useNavigate();
+
+  let [currentIndex, setCurrentIndex] = useState(0);
+  let [showPassword, setShowPassword] = useState(false);
+
+  let [username, setUsername] = useState('');
+  let [email, setEmail] = useState('');
+  let [password, setPassword] = useState('');
+  let [loading, setLoading] = useState(false);
+  let [err, setErr] = useState("");
+  let dispatch = useDispatch();
+
+  
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      let result = await axios.post(`${serverUrl}/api/auth/signup`,{
+        username, email, password
+      },{withCredentials: true}) 
+      
+      dispatch(setUserData(result.data));
+
+      navigate('/profile');
+      
+      setLoading(false);
+      setErr("");
+    } catch ( error) {
+      // console.log(error);
+      
+      const serverErrorMessage = error.response?.data?.message || error.response?.data?.error;
+      setErr(serverErrorMessage);
+      console.log("Full Error Object:", error.response?.data);
+      setLoading(false);
+    }
+  }
+
+  const handleGoogleSignup = () => {
+    window.location.href = "http://localhost:8000/api/auth/google/signup"
+  }
 
   useEffect(() => {
      const timer = setInterval(() => {
       setCurrentIndex((prevIndex) => {
         const nextIndex = (prevIndex + 1) % images.length;
-        console.log("Current Loop Index is:", nextIndex); // Double check state updates in console
+        // console.log("Current Loop Index is:", nextIndex); // Double check state updates in console
         return nextIndex;
       });
     }, 3000);
@@ -58,11 +101,13 @@ function SignUp() {
 
           {/* Right Panel */}
           <div className="md:w-1/2 w-full m-6 p-5 md:p-12 flex flex-col bg-white">
-              <h1 className="font-extrabold text-3xl text-tutorial-bg-right mb-8 tracking-tight">
-                Welcome to VibeMate
+              <h1 className="font-extrabold text-3xl text-tutorial-bg-right mb-7 tracking-tight">
+                Welcome to <span>VibeMate</span>
               </h1>
               
-              <form action="" className="w-full flex flex-col gap-4 justify-center items-center">
+              {err && <p className='text-red-500 mb-3 font-medium tracking-tighter text-sm text-center'>{err}</p>}
+
+              <form onSubmit={handleSignUp} className="w-full flex flex-col gap-4 justify-center items-center">
                 <div className="w-full h-4 flex items-center gap-3 p-3.5 border-2 border-zinc-300  rounded-xl focus-within:border-tutorial-bg-right transition-colors ">
                   <img className="w-4 h-4 " src="/signup/contact.png" alt="user icon" />
                   <input 
@@ -70,6 +115,7 @@ function SignUp() {
                     type="text" 
                     placeholder="Full Name" 
                     name="username" 
+                    onChange={(e) => setUsername(e.target.value)}
                   />
                 </div>
                 <div className="w-full  h-4 flex items-center gap-3 p-3.5 border-2 border-zinc-300 rounded-xl focus-within:border-tutorial-bg-right transition-colors ">
@@ -78,7 +124,8 @@ function SignUp() {
                     className="w-full outline-none text-sm bg-transparent text-zinc-700 placeholder-zinc-500" 
                     type="email" 
                     placeholder="Email" 
-                    name="email" 
+                    name="email"
+                    onChange={(e) => setEmail(e.target.value)} 
                   />
                 </div>
                 <div className="w-full  h-4 flex items-center gap-3 p-3.5 border-2 border-zinc-300 rounded-xl focus-within:border-tutorial-bg-right transition-colors ">
@@ -87,7 +134,8 @@ function SignUp() {
                     className="w-full outline-none text-sm bg-transparent text-zinc-700 placeholder-zinc-500" 
                     type={showPassword ? "text" : "password"} 
                     placeholder="Password" 
-                    name="password" 
+                    name="password"
+                    onChange={(e) => setPassword(e.target.value)} 
                   />
                   <button
                     type='button'
@@ -110,15 +158,16 @@ function SignUp() {
                             transition-all duration-300 ease-in-out
                             hover:opacity-95 hover:shadow-xl hover:shadow-purple-500/30 hover:-translate-y-px
                             active:scale-[0.98] active:translate-y-0"
+                  disabled={loading}
                 >
-                  Sign Up
+                  {loading? "Loading..":"Sign Up"}
                 </button>
 
                 <div className="text-center text-sm text-zinc-500 mt-2 block">
                   Already have an account?{" "}
-                  <a href="/login" className="text-blue-600 font-semibold transition-all">
+                  <span onClick={() => navigate('/login')} className="text-blue-600 font-semibold transition-all cursor-pointer">
                     Login
-                  </a>
+                  </span>
                 </div>
               </form>
 
@@ -133,6 +182,7 @@ function SignUp() {
               <div className='flex items-center justify-center gap-6 w-full'>
                   <button
                   type='button'
+                  onClick={handleGoogleSignup}
                   className='flex items-center justify-center gap-2  h-10 px-2.5 border-zinc-800 rounded-2xl
                   shadow-sm cursor-pointer hover:border-zinc-600 hover:shadow-md text-[13px]'
                   >
