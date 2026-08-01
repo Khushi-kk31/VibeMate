@@ -24,7 +24,8 @@ const userSchema = new mongoose.Schema({
     },
     image:{
         type: String,
-        default: ""
+        // default: "public/defaultProfile.jpg"
+        default: "defaultProfile.jpg"
     },
     googleId: {
         type: String,
@@ -55,6 +56,14 @@ const userSchema = new mongoose.Schema({
     isProfileSet : {
         type: Boolean,
         default: false
+    },
+    bio: {
+        type: String,
+        default: ""
+    },
+    location: {
+        type: String,
+        default: ""
     }
 
 },

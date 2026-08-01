@@ -16,13 +16,20 @@ import "./config/passport.js";
 import {googleAuthCallback} from "./controllers/auth.controllers.js"
 import userRouter from "./routes/user.routes.js";
 
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 
 const port = process.env.PORT || 5000; //This is how we access env variables
 
 const app = express();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
+app.use( '/public', express.static(path.join(__dirname, 'public'))); 
 app.use(cookieParser());
 
 app.use(passport.initialize());

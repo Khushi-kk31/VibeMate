@@ -113,7 +113,7 @@ function SignUp() {
                   <input 
                     className="w-full outline-none text-sm bg-transparent text-zinc-700 placeholder-zinc-500 select-none" 
                     type="text" 
-                    placeholder="Full Name" 
+                    placeholder="Username" 
                     name="username" 
                     onChange={(e) => setUsername(e.target.value)}
                   />
