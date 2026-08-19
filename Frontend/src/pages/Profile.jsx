@@ -23,8 +23,8 @@ function Profile() {
 
   let imageRef = useRef(null);
   let [name, setName] = useState(userData.name || "")
-  let [location, setlocation] = useState("")
-  let [bio, setBio] = useState("")
+  let [location, setlocation] = useState(userData.location || "")
+  let [bio, setBio] = useState(userData.bio || "")
 
   let [loading, setLoading] = useState(false)
 
@@ -65,11 +65,13 @@ function Profile() {
         }
       })
 
-      console.log(result)
+      // console.log(result)
    
       dispatch(setUserData(result.data));
 
-      setLoading(false)
+      setLoading(false);
+
+      // userData.isProfileSet(true);
 
       navigate("/")
 
@@ -91,10 +93,10 @@ function Profile() {
       </div>
       <div className='min-h-122 w-[60%] flex flex-row bg-slate-50 border-t-25 border-[#EA4C89] rounded-xl shadow-xl'>
         <div className='w-[33%] flex gap-4 flex-col justify-center items-center bg-white rounded-r-3xl'>
-          <div className='w-35 h-35 rounded-full  border-3 border-[#EA4C89] p-1 '>
-            <div className='relative overflow-hidden'>
+          <div className='w-35 h-35 rounded-full  border-3 border-[#EA4C89] p-1 overflow-hidden'>
+            <div className='relative overflow-hidden w-full h-full z-10'>
                <img src={frontendImage} alt="avatar" className='h-full rounded-full' />
-                <FaCamera className='absolute w-6 h-6 text-pink-950 top-24 right-0'/>
+                <FaCamera className='absolute w-6 h-6 text-pink-950 top-24 left-25 '/>
             </div>
           </div>
           <button
@@ -147,21 +149,23 @@ function Profile() {
             <div>
               <label htmlFor="location" className='text-sm font-bold tracking-tight text-pink-600 pl-1.5'>Location</label>
               <input 
-                    className="w-full outline-none text-sm rounded-xl bg-white py-1 px-2 text-zinc-700 placeholder-zinc-500 select-none" 
+                    className="w-full outline-none text-sm rounded-xl bg-white py-1 px-2 text-zinc-700 placeholder-zinc-500 " 
                     type="text" 
                     placeholder="location"
                     onChange={(e) => setlocation(e.target.value)} 
                     name="location"
+                    value={location}
                />
             </div>
             <div>
               <label htmlFor="bio" className='text-sm font-bold tracking-tight text-pink-600 pl-1.5'>Bio</label>
               <textarea 
                 name="bio"
-                className="w-full resize-none outline-none text-sm rounded-xl bg-white py-2 px-3 text-zinc-700 placeholder-zinc-500 select-none" 
+                className="w-full resize-none outline-none text-sm rounded-xl bg-white py-2 px-3 text-zinc-700 placeholder-zinc-500" 
                 rows="3"
                 onChange={(e) => setBio(e.target.value)}
                 placeholder='Howzz the Josh .... High Sir!!'
+                value={bio}
               ></textarea>
             </div>
 

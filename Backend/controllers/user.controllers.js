@@ -37,7 +37,7 @@ export const editProfile = async (req, res) => {
         }
         let updatedUser = await User.findByIdAndUpdate(
             req.userId, 
-            {name, image: imageUrl, location, bio},
+            {name, image: imageUrl, location, bio, isProfileSet: true},
             {new: true, runValidators: true} //returns fresh updated user object
         
         )
@@ -49,5 +49,17 @@ export const editProfile = async (req, res) => {
         return res.status(200).json(updatedUser);
     } catch (error) {
         return res.status(500).json({message: `Error in editProfile controller ${error}`})
+    }
+}
+
+export const getOtherUsers = async (req, res) => {
+    try {
+        let users = await User.find({
+            _id : {$ne: req.userId}
+        }).select("-password")
+        return res.status(200).json(users)
+    }
+    catch(error) {
+        return res.status(500).json({message: `get other user error`})
     }
 }

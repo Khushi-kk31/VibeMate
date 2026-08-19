@@ -10,6 +10,8 @@
 
   /* The signature button gradient */
   --background-image-btn-gradient: linear-gradient(to right, #DF5E7A, #4E52C9);
+  /* --button-dashboard-background: #F17BAA; */
+  --button-dashboard-background: #DF108E;
 }
 
 /* 1. Define the base transition properties for all images in the loop */

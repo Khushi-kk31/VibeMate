@@ -6,6 +6,7 @@ import Profile from './pages/Profile.jsx'
 import Home from './pages/Home.jsx'
 import getCurrentUser from './customHooks/getCurrentUser.jsx'
 import { ProtectedRoute, PublicRoute } from './components/ProtectedRoutes.jsx'
+import getOtherUsers from './customHooks/getOtherUsers.jsx'
 
 const router = createBrowserRouter(
   [
@@ -41,7 +42,8 @@ const router = createBrowserRouter(
 
 function App() {
   getCurrentUser()
-  
+  getOtherUsers()
+
   return (
     <div>
       <RouterProvider router={router} />

@@ -15,9 +15,11 @@ import cors from "cors";
 import "./config/passport.js";
 import {googleAuthCallback} from "./controllers/auth.controllers.js"
 import userRouter from "./routes/user.routes.js";
+import messageRouter from "./routes/message.routes.js";
 
 import path from 'path';
 import { fileURLToPath } from 'url';
+
 
 
 const port = process.env.PORT || 5000; //This is how we access env variables
@@ -40,6 +42,7 @@ app.use(cors({ //connecting to frontend
 app.use("/api/auth", authRouter) //authRouter se jo bhi route bnayege 
 //uske aage /api/auth aa jayega 
 app.use("/api/user", userRouter);
+app.use("/api/message", messageRouter)
 
 
 

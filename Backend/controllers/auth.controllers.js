@@ -106,11 +106,17 @@ export const googleAuthCallback = async(req, res) => {
             secure: false,
         })
 
-        // return res.redirect("/home");
-        // return res.redirect("/dashboard");
-        // console.log(req);
-        return res.status(200).json(req.user);
-    } catch (error) {
+        const timeDifference = Math.abs(req.user.createdAt - req.user.updatedAt);
+
+        const isNewUser = timeDifference < 100;
+
+        if(isNewUser)
+            return res.redirect(`${process.env.FRONTEND_URL}/profile`);
+        else
+            return res.redirect(`${process.env.FRONTEND_URL}`);
+
+    } 
+    catch (error) {
         console.error("Google Controller Error:", error);
         return res.status(500).json({ message: "Google Authentication Failed" });
     }
