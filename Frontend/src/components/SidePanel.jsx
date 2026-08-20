@@ -31,8 +31,8 @@ const SidePanel = () => {
   }
 
   return (
-    <div className='m-0 p-0'>
-      <div className={`min-h-screen  ${(open)? 'w-36' : 'w-13'} flex flex-col ${open? '' : 'items-center'} bg-zinc-50`}>
+    <div className='m-0 p-0 min-h-screen '>
+      <div className={`${(open)? 'w-36' : 'w-13'} flex flex-col ${open? '' : 'items-center'} bg-zinc-50`}>
         <div className={`flex `}>
             <img 
                 src={logo}

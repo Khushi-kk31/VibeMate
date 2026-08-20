@@ -1,17 +1,30 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import SenderMessage from './SenderMessage'
 import { useState} from 'react';
-import { IoNotifications, IoChevronBackCircleOutline } from "react-icons/io5";
+import { IoNotifications, IoChevronBackCircleOutline,
+          IoAdd
+        } from "react-icons/io5";
+import { BsFillSendFill } from "react-icons/bs";
+import { FaRegFaceSmileBeam } from "react-icons/fa6";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { useDispatch, useSelector} from 'react-redux';
 import {useNavigate} from 'react-router-dom'
 import { serverUrl } from '../main';
 import { setSelectedUsers } from '../redux/userSlice';
+import EmojiPicker from 'emoji-picker-react'
+import ReceiverMessage from './ReceiverMessage';
 
 const MessagePanel = () => {
 
     let {userData, selectedUser} =  useSelector((state) => state.user);
     
     const [isOpen, setIsOpen] = useState(false);
+    let [showEmoji, setShowEmoji]  = useState(false);
+    let [ input, setInput] = useState("")
+    let [frontendImage, setFrontendImage] = useState("")
+    let [backendImage, setBackendImage] = useState(null)
+
+    let imageRef = useRef(null)
 
     const defaultImg = `${serverUrl}/public/defaultProfile.jpg`
 
@@ -22,9 +35,23 @@ const MessagePanel = () => {
       navigate("/profile")
     }
 
+    const onEmojiClick = (emojiData) => {
+      setInput(input + emojiData.emoji)
+    }
+
+    const handleImage = (e) => {
+    let file = e.target.files[0]
+    // console.log(file)
+    if(file){
+      setBackendImage(file)
+      setFrontendImage(URL.createObjectURL(file)) //locally preview
+      //takes that raw file binary and create a temporary blob web address
+    }
+  }
+
   return (
-    <div className='w-full m-0 p-0 box-border min-h-screen'>
-      <div className='flex items-center justify-end gap-3 px-3 py-2 mx-2 border-b border-gray-300 bg-[radial-gradient(at_50%_10%,rgba(255,74,161,0.15)_0px,transparent_70%),radial-gradient(at_10%_70%,rgba(244,63,143,0.12)_0px,transparent_70%)'>
+    <div className='w-full m-0 p-0 box-border min-h-screen overflow-y-hidden'>
+      <div className='flex items-center justify-end gap-3 px-3 py-2 mx-2  overflow-hidden border-b border-gray-300 bg-[radial-gradient(at_50%_10%,rgba(255,74,161,0.15)_0px,transparent_70%),radial-gradient(at_10%_70%,rgba(244,63,143,0.12)_0px,transparent_70%)'>
         <IoNotifications/>
         <div 
           className='relative flex flex-row items-center gap-2 border shadow-xl shadow-gray-100 ring-1 ring-black/1 px-3 py-1 border-gray-200 rounded-3xl bg-white/80'
@@ -63,17 +90,64 @@ const MessagePanel = () => {
       </div>
 
       {selectedUser && 
-        <div className='flex flex-row w-[96%] h-[87%] bg-linear-to-t from-rose-100 via-pink-50 to-white rounded-2xl mx-5'>
-        <div className='w-full px-5 py-2 flex flex-col justify-between border-b border-gray-300'>
-          <div className='flex flex-row gap-3 items-center pb-2 border-b border-gray-300'>
-            <IoChevronBackCircleOutline className='w-5 h-5' onClick={() => dispatch(setSelectedUsers(null))}/>
-            <div className='flex flex-row gap-2 items-center '>
-              <img src={selectedUser?.image || defaultImg} className='w-8 h-8 rounded-full object-cover shadow-sm shadow-gray-500/40 hover:shadow-md' />
-              <h2 className='font-semibold text-[14px]'>{selectedUser?.username}</h2>
+        <div className='flex flex-col w-[96%] h-[87%] justify-between bg-linear-to-t from-rose-100 via-pink-50 to-white rounded-2xl mx-5'>
+          <div className='w-full px-5 py-2 flex flex-col justify-between border-b border-gray-300'>
+            <div className='flex flex-row gap-3 items-center pb-2 border-b border-gray-300'>
+              <IoChevronBackCircleOutline className='w-5 h-5' onClick={() => dispatch(setSelectedUsers(null))}/>
+              <div className='flex flex-row gap-2 items-center '>
+                <img src={selectedUser?.image || defaultImg} className='w-8 h-8 rounded-full object-cover shadow-sm shadow-gray-500/40 hover:shadow-md' />
+                <h2 className='font-semibold text-[14px]'>{selectedUser?.username}</h2>
+              </div>
             </div>
           </div>
+
+          <div className=' h-[80%] mx-5 mt-3 relative flex flex-col items-start gap-3 overflow-auto'>
+            
+          </div>
+
+          <div className='relative'>
+              {showEmoji &&
+              <div className='absolute -top-33 right-8'>
+                <EmojiPicker height={350} width={280} onEmojiClick={onEmojiClick}/>
+              </div>
+              }
+          </div>
+
+          <div className='flex w-full p-4'>
+            <form action="" method="post" className='flex w-full flex-row gap-3 mx-8 my-2 justify-center'>
+
+              <input type="file" ref={imageRef} accept='image/*' hidden onChange={handleImage}/>
+
+              <button 
+                className='w-10 h-9 flex justify-center items-center bg-rose-200 rounded-full p-2 shadow-xl cursor-pointer'
+                onClick={() => imageRef.current.click()}
+              >
+                < IoAdd className='w-5 h-5 text-(--button-dashboard-background)'/>
+              </button>
+
+              <div className='flex relative items-center w-[90%]'>
+                <input 
+                  type="text" 
+                  placeholder='Type your message'
+                  onChange={(e) => setInput(e.target.value)}
+                  value={input}
+                  className='w-full outline-none text-[13px] text-gray-700 border shadow-xs shadow-gray-200 ring-1 ring-black/1 px-5 py-2.5 border-gray-200 rounded-2xl bg-white/80'
+                />
+
+                <FaRegFaceSmileBeam 
+                  className='absolute right-5 text-gray-400 hover:text-(--button-dashboard-background) hover:transition-colors cursor-pointer'
+                  onClick={() => setShowEmoji(!showEmoji)}
+                />
+
+              </div>
+
+              <button type="submit" className='w-10 flex justify-center items-center cursor-pointer bg-(--button-dashboard-background) p-2 rounded-full hover:shadow-md'>
+                <BsFillSendFill className=' text-white'/>
+              </button>
+
+            </form>
+          </div>
         </div>
-      </div>
       }
 
       {!selectedUser && 
@@ -81,6 +155,8 @@ const MessagePanel = () => {
           Welcome, Start Chatting!
         </div>
       }
+
+      
     </div>
   )
 }
