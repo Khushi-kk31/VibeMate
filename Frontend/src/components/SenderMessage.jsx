@@ -3,15 +3,19 @@ import { serverUrl } from '../main'
 
 
 
-const SenderMessage = () => {
+const SenderMessage = ({image, message}) => {
 
     const defaultImg = `${serverUrl}/public/defaultProfile.jpg`
 
   return (
   
     <div className=" max-w-xs px-4 py-2.5 rounded-2xl rounded-br-none w-fit text-white text-[14px] font-medium bg-linear-to-tr from-pink-400 to-(--button-dashboard-background) border border-white/20 shadow-gray-300 shadow-md self-end">
-        <img src={defaultImg} className='w-35 py-1.5 rounded-2xl'/>
-        <span>Hii </span>
+        {image &&         
+          <img src={image} className='w-35 py-1.5 rounded-2xl'/>
+        }
+        {
+          message && <span>{message}</span>
+        }
     </div>
 
   )

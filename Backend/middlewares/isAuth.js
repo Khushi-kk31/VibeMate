@@ -7,7 +7,7 @@ const isAuth = (req, res, next)=>{
             return res.status(401).json({message: "Log In to see content"});
         }
         let verifyToken = jwt.verify(token, process.env.JWT_SECRET);
-        console.log(verifyToken)
+        // console.log(verifyToken)
 
         req.userId = verifyToken.userId;
         next();

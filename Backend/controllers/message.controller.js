@@ -28,8 +28,8 @@ export const sendMessage = async (req, res) => {
             })
         }
         else{
-            conversation.messages.push(createdMessage);
-            conversation.save();
+            conversation.messages.push(createdMessage._id);
+            await conversation.save();
         }
 
         return res.status(201).json(createdMessage);
@@ -41,19 +41,24 @@ export const sendMessage = async (req, res) => {
 export const getMessages = async (req, res) => {
     try {
         let sender = req.userId
-        let receiver = req.params
+        let {receiver} = req.params
+
+        if(!sender || !receiver){
+            return res.status(400).json({message: "Sender or Receiver not found"});
+        }
         
         let conversation = await Conversation.findOne({
             participants: {$all:[sender, receiver]}
         }).populate("messages")
 
         if(!conversation){
-            return res.status(400).json({message: "Conversation not found"})
+            return res.status(200).json([])
         }
 
         return res.status(200).json(conversation?.messages)
 
     } catch (error) {
+        console.error("bACKEEnd error", error)
         return res.status(500).json({message: `get message error: ${error}`})   
     }
 }

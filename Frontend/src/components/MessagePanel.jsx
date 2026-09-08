@@ -13,6 +13,8 @@ import { serverUrl } from '../main';
 import { setSelectedUsers } from '../redux/userSlice';
 import EmojiPicker from 'emoji-picker-react'
 import ReceiverMessage from './ReceiverMessage';
+import axios from 'axios';
+import { setMessages } from '../redux/messageSlice';
 
 const MessagePanel = () => {
 
@@ -22,7 +24,8 @@ const MessagePanel = () => {
     let [showEmoji, setShowEmoji]  = useState(false);
     let [ input, setInput] = useState("")
     let [frontendImage, setFrontendImage] = useState("")
-    let [backendImage, setBackendImage] = useState(null)
+    let [backendImage, setBackendImage] = useState("")
+    let {messages} = useSelector((state) => state.message)
 
     let imageRef = useRef(null)
 
@@ -42,12 +45,43 @@ const MessagePanel = () => {
     const handleImage = (e) => {
     let file = e.target.files[0]
     // console.log(file)
-    if(file){
-      setBackendImage(file)
-      setFrontendImage(URL.createObjectURL(file)) //locally preview
-      //takes that raw file binary and create a temporary blob web address
+      if(file){
+        setBackendImage(file)
+        setFrontendImage(URL.createObjectURL(file)) //locally preview
+        //takes that raw file binary and create a temporary blob web address
+      }
     }
-  }
+
+    const handleSendMessage = async (e) => {
+      e.preventDefault();
+      try {
+        if(!input.trim() && !backendImage) return;
+
+        let formData = new FormData();
+        formData.append("message", input);
+        
+        if(backendImage){
+          formData.append("image", backendImage);
+        }
+
+        setInput("")
+        setBackendImage(null)
+        setFrontendImage(null)
+
+        let result = await axios.post(`${serverUrl}/api/message/send/${selectedUser._id}`,
+          formData,
+          {
+            withCredentials: true,
+            headers: { 'Content-Type': 'multipart/form-data' }
+          },
+        )
+        // console.log(messages)
+        dispatch(setMessages([...messages, result.data]))
+
+      } catch (error) {
+        console.log("Frontend send message error: ", error);
+      }
+    }
 
   return (
     <div className='w-full m-0 p-0 box-border min-h-screen overflow-y-hidden'>
@@ -101,8 +135,14 @@ const MessagePanel = () => {
             </div>
           </div>
 
+          
+
           <div className=' h-[80%] mx-5 mt-3 relative flex flex-col items-start gap-3 overflow-auto'>
-            
+            {messages?.map((mes) => {
+              return mes.sender == userData._id?(<SenderMessage 
+                image={mes.image} message={mes.message} />):
+                (<ReceiverMessage image={mes.image} message={mes.message}/>)
+            })}
           </div>
 
           <div className='relative'>
@@ -113,8 +153,10 @@ const MessagePanel = () => {
               }
           </div>
 
+          <img src={frontendImage} className='w-40 absolute bottom-26 right-16' />
+
           <div className='flex w-full p-4'>
-            <form action="" method="post" className='flex w-full flex-row gap-3 mx-8 my-2 justify-center'>
+            <form action="" method="post" className='flex w-full flex-row gap-3 mx-8 my-2 justify-center' onSubmit={handleSendMessage}>
 
               <input type="file" ref={imageRef} accept='image/*' hidden onChange={handleImage}/>
 

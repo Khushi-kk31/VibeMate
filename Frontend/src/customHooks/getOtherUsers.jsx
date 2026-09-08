@@ -2,14 +2,20 @@ import axios from "axios"
 import { useEffect } from "react"
 import { serverUrl } from "../main"
 import { useDispatch, useSelector } from "react-redux"
-import { setUserData, setLoadingFalse, setOtherUsers } from "../redux/userSlice"
+import { setLoadingFalse, setOtherUsers } from "../redux/userSlice"
 
 const getOtherUsers = ()=> {
 
     let dispatch = useDispatch()
-    let updatedAt = useSelector(state => state.user.userData?.updatedAt)
+    const {userData} = useSelector((state) => state.user) 
+    // let updatedAt = useSelector(state => state.user.userData?.updatedAt)
     
     useEffect(() => { //for every refresh it will work
+        if(!userData){
+            dispatch(setLoadingFalse());
+            return;
+        }
+
         const fetchUser = async () => {
             try {
                 let result = await axios.get(`${serverUrl}/api/user/others`,
@@ -21,7 +27,7 @@ const getOtherUsers = ()=> {
             }
         }
         fetchUser();
-    },[updatedAt]) //whenever userData changes this useEffect will work
+    },[ dispatch, userData]) //whenever userData changes this useEffect will work
 }
 
 export default getOtherUsers;
