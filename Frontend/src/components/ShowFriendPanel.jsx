@@ -1,18 +1,18 @@
 import React from 'react'
 import { useDispatch, useSelector } from "react-redux";
 import { IoSearchSharp } from "react-icons/io5";
-import { serverUrl } from '../main';
 import { setSelectedUsers } from '../redux/userSlice';
 
-
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 const ShowFriendPanel = () => {
 
-    let {userData, otherUsers} = useSelector((state) => state.user)
+    let {userData, otherUsers, onlineUsers} = useSelector((state) => state.user)
     let dispatch = useDispatch()
     // console.log(otherUsers)
+    // console.log(userData);
 
-      const defaultImg = `${serverUrl}/public/defaultProfile.jpg`
+    const defaultImg = `${serverUrl}/public/defaultProfile.jpg`
   return (
     <div className='m-0 p-0 min-h-screen'>
         <div className='w-84 h-full bg-white/55 backdrop-blur-xl border border-white/40 shadow-sm   p-2'>
@@ -39,10 +39,12 @@ const ShowFriendPanel = () => {
                 <div className=''>
                     <h2 className='text-xs text-gray-600 border-b-2 border-gray-200'>Active</h2>
                     
-                    <div className='flex p-3 gap-2'>
+                    <div className='flex p-3 gap-2 overflow-y-auto'>
                         {otherUsers?.map((user) => (
-                            <div >
+                            onlineUsers?.includes(user._id) &&
+                            <div className='relative'>
                                 <img src={user.image || defaultImg} className='w-9 h-9 rounded-full object-cover shadow-sm shadow-gray-500/40 transition-all duration-200 hover:scale-105 hover:shadow-md' />
+                                <div className='w-3 h-3 bg-green-600 opacity-85 rounded-full absolute bottom-0 -right-1'></div>
                                 
                             </div>
                         ))}
@@ -54,11 +56,12 @@ const ShowFriendPanel = () => {
                     <h2 className='text-xs text-gray-600 border-b-2 border-gray-200 mb-1'>Friends</h2>
                     <div className='flex  flex-col gap-2'>
                         {otherUsers?.map((user) => (
+                            
                             <div 
                                 className='bg-white p-3 w-full min-h-7 flex rounded-2xl gap-3 shadow-md shadow-gray-500/30 transition-all duration-150 hover:scale-101 hover:shadow-pink-300'
                                 onClick={() => dispatch(setSelectedUsers(user))}
                                 >
-                                <img src={user.image || defaultImg} className='w-9 h-9 rounded-full object-cover shadow-sm shadow-gray-500/40 hover:shadow-md' />
+                                <img src={user.image} className='w-9 h-9 rounded-full object-cover shadow-sm shadow-gray-500/40 hover:shadow-md' />
                                 <div className='flex flex-row justify-between w-full'>
                                     <div>
                                         <h2 className='font-semibold '>{user.username}</h2>

@@ -1,6 +1,7 @@
 import uploadOnCloudinary from "../config/cloudinary.js"
 import Conversation from "../models/conversation.model.js"
 import Message from "../models/message.model.js"
+import { getReceiverSocketId, io } from "../socket/socket.js"
 
 export const sendMessage = async (req, res) => {
     try {
@@ -32,6 +33,12 @@ export const sendMessage = async (req, res) => {
             await conversation.save();
         }
 
+        const recieverSocketId = getReceiverSocketId(receiver);
+
+        if(recieverSocketId){
+            io.to(recieverSocketId).emit("newMessage", createdMessage);
+        }
+
         return res.status(201).json(createdMessage);
     } catch (error) {
         return res.status(500).json({message: `send message error: ${error}`})
@@ -58,7 +65,7 @@ export const getMessages = async (req, res) => {
         return res.status(200).json(conversation?.messages)
 
     } catch (error) {
-        console.error("bACKEEnd error", error)
+        console.error("backend error", error)
         return res.status(500).json({message: `get message error: ${error}`})   
     }
 }

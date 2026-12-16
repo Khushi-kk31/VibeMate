@@ -1,9 +1,9 @@
 import axios from "axios"
 import { useEffect } from "react"
-import { serverUrl } from "../main"
 import { useDispatch, useSelector } from "react-redux"
 import { setUserData, setLoadingFalse, setOtherUsers } from "../redux/userSlice"
 import { setMessages } from "../redux/messageSlice"
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 const getMessage = ()=> {
 

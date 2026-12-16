@@ -1,14 +1,13 @@
 import axios from "axios"
 import { useEffect } from "react"
-import { serverUrl } from "../main"
 import { useDispatch, useSelector } from "react-redux"
 import { setLoadingFalse, setOtherUsers } from "../redux/userSlice"
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 const getOtherUsers = ()=> {
 
     let dispatch = useDispatch()
     const {userData} = useSelector((state) => state.user) 
-    // let updatedAt = useSelector(state => state.user.userData?.updatedAt)
     
     useEffect(() => { //for every refresh it will work
         if(!userData){
@@ -27,7 +26,7 @@ const getOtherUsers = ()=> {
             }
         }
         fetchUser();
-    },[ dispatch, userData]) //whenever userData changes this useEffect will work
+    },[dispatch, userData]) //whenever userData changes this useEffect will work
 }
 
 export default getOtherUsers;

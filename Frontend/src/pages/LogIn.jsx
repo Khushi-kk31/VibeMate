@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom';
-import { serverUrl } from '../main';
 import axios from "axios";
 import { useDispatch } from 'react-redux';
 import { setUserData } from '../redux/userSlice';
 
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 const images = [
   "/signup/hero1.png",
@@ -19,8 +19,6 @@ function LogIn() {
 
   let [currentIndex, setCurrentIndex] = useState(0);
   let [showPassword, setShowPassword] = useState(false);
-
-
   let [userIdentifier, setUserIdentifier] = useState('');
   let [password, setPassword] = useState('');
   let [loading, setLoading] = useState(false);

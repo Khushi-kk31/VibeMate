@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'
-import { serverUrl } from '../main';
 import { useDispatch } from 'react-redux';
 import { setUserData } from '../redux/userSlice';
+
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 const images = [
   "/signup/hero1.png",

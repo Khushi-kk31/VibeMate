@@ -4,7 +4,7 @@ const connectDB = async () => {
     try{
         await mongoose.connect(process.env.MONGODB_URL, {
             tls: true,
-            tlsAllowInvalidCertificates: true // 👈 Allows connection even if your router interferes with the SSL certificate
+            tlsAllowInvalidCertificates: true,
         });
         console.log("db connected");
     }catch(err){

@@ -1,8 +1,8 @@
 import axios from "axios"
 import { useEffect, useRef} from "react"
-import { serverUrl } from "../main"
 import { useDispatch, useSelector } from "react-redux"
 import { setUserData, setLoadingFalse } from "../redux/userSlice"
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 const getCurrentUser = ()=> {
 

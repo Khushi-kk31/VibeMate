@@ -7,9 +7,9 @@ import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useRef } from 'react';
 import { setUserData } from '../redux/userSlice';
-import { serverUrl } from '../main';
 import axios from 'axios';
 
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 function Profile() {
 
@@ -17,8 +17,16 @@ function Profile() {
   const navigate = useNavigate()
 
   // console.log(userData)
-  const defaultImg = `${serverUrl}/public/defaultProfile.jpg`
-  let [frontendImage, setFrontendImage] = useState(userData?.image || defaultImg)
+  // const defaultImg = `${serverUrl}/public/defaultProfile.jpg`
+
+  // const getProfileImage = (img) => {
+  //   if(!img || img === "defaultProfile.jpg") return defaultImg;
+  //   if(img.startsWith("http") || img.startsWith("blob:")) return img;
+
+  //   return `${serverUrl}/public/${img}`;
+  // }
+
+  let [frontendImage, setFrontendImage] = useState(userData.image)
   let [backendImage, setBackendImage] = useState(null)
 
   let imageRef = useRef(null);
@@ -32,7 +40,7 @@ function Profile() {
 
   const handleImage = (e) => {
     let file = e.target.files[0]
-    // console.log(file)
+    console.log(file)
     if(file){
       setBackendImage(file)
       setFrontendImage(URL.createObjectURL(file)) //locally preview
@@ -129,7 +137,7 @@ function Profile() {
             <div>
               <label htmlFor="username" className='text-sm font-bold tracking-tight text-pink-600 pl-1.5'>Username</label>
               <input 
-                    className="w-full outline-none text-sm rounded-xl bg-zinc-200 py-1 px-2 text-zinc-700 placeholder-zinc-500 select-none" 
+                    className="w-full outline-none text-sm rounded-xl bg-zinc-200 py-1 px-2 text-zinc-700 placeholder-zinc-500  select-none" 
                     type="text" 
                     value={userData?.username} 
                     name="username"
