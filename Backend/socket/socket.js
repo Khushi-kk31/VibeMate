@@ -2,7 +2,7 @@ import http from "http"
 import express from "express"
 import { Server } from "socket.io"
 
-const frontendUrl = import.meta.env.FRONTEND_URL;
+const frontendUrl = import.meta.env.FRONTEND_URL || "https://vibe-mate-eight.vercel.app";
 
 const app = express()
 
