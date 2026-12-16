@@ -37,14 +37,9 @@ app.use(cors({ //connecting to frontend
     origin: "http://localhost:5173",
     credentials: true
 }))
-app.use("/api/auth", authRouter) //authRouter se jo bhi route bnayege 
-//uske aage /api/auth aa jayega 
+app.use("/api/auth", authRouter) 
 app.use("/api/user", userRouter);
 app.use("/api/message", messageRouter)
-
-// app.get("/", (req, res) =>{
-//     res.send("hello");
-// })
 
 server.listen(port, () => {
     connectDB();
