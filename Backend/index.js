@@ -34,7 +34,7 @@ app.use(cookieParser());
 
 app.use(passport.initialize());
 app.use(cors({ //connecting to frontend
-    origin: "http://localhost:5173",
+    origin: "https://vibe-mate-eight.vercel.app",
     credentials: true
 }))
 app.use("/api/auth", authRouter) 
